@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs an app's bench mode in a headless sway at 1280x800 and takes grim shots.
 # Usage: run-headless.sh apps/<dir>
-# Env: OUT=<shots dir>, WRAP=mangohud to wrap the binary, SAMPLE=1 to log CPU/RSS.
+# Env: OUT=<shots dir>, WRAP=<command prefix>, SAMPLE=1 to log CPU/RSS.
 set -euo pipefail
 root=$(cd "$(dirname "$0")" && pwd)
 app=$(cd "$1" && pwd)
@@ -14,6 +14,7 @@ tmp=$(mktemp -d)
 cat > "$tmp/inner.sh" <<INNER
 #!/usr/bin/env bash
 cd "$app"
+date +%T.%N > "$out/spawn.txt"
 UIBENCH=1 ${WRAP:-} "$bin" > "$out/stdout.txt" 2> "$out/stderr.txt" &
 pid=\$!
 t0=\$(date +%s.%N)

@@ -1,0 +1,272 @@
+import { LineEdit, Switch, StandardListView, ListView, Spinner, ProgressIndicator, Button, Slider, CheckBox, ComboBox, Palette } from "std-widgets.slint";
+
+export struct Host {
+    id: int,
+    name: string,
+    region: string,
+    cpu: int,
+    online: bool,
+    history: [int],
+}
+
+global Theme {
+    in-out property <bool> dark;
+    out property <color> background: dark ? #15171c : #f5f6f8;
+    out property <color> surface: dark ? #1f2229 : #ffffff;
+    out property <color> text: dark ? #e6e8ee : #1d2330;
+    out property <color> muted: dark ? #9aa1ad : #5b6372;
+    out property <color> accent: dark ? #5b86ff : #3b6cf6;
+    out property <color> ok: #2fa86b;
+    out property <color> alert: #e5484d;
+    out property <color> offline: dark ? #5b6372 : #9aa1ad;
+}
+
+component Card inherits Rectangle {
+    in property <string> label;
+    in property <string> value;
+    background: Theme.surface;
+    border-radius: 8px;
+    preferred-width: 100px;
+    VerticalLayout {
+        padding: 14px;
+        spacing: 4px;
+        Text { text: label; color: Theme.muted; font-size: 12px; overflow: elide; }
+        Text { text: value; color: Theme.text; font-size: 28px; font-weight: 600; overflow: elide; }
+    }
+}
+
+component HostRow inherits Rectangle {
+    in property <Host> host;
+    callback clicked;
+    property <bool> alert: host.online && host.cpu > 90;
+    height: 32px;
+    background: Theme.surface;
+    TouchArea { clicked => { root.clicked(); } }
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        spacing: 12px;
+        Rectangle {
+            width: 10px;
+            Rectangle {
+                width: 10px;
+                height: 10px;
+                border-radius: 5px;
+                background: !host.online ? Theme.offline : alert ? Theme.alert : Theme.ok;
+                opacity: alert ? 0.65 + 0.35 * cos(animation-tick() / 1s * 360deg) : 1.0;
+            }
+        }
+        Text { text: host.name; color: Theme.text; width: 120px; vertical-alignment: center; }
+        Text { text: host.region; color: Theme.muted; width: 100px; vertical-alignment: center; }
+        Text {
+            text: host.online ? "\{host.cpu}%" : "—";
+            color: Theme.text;
+            width: 44px;
+            horizontal-alignment: right;
+            vertical-alignment: center;
+        }
+        Rectangle {
+            width: 160px;
+            Rectangle {
+                height: 8px;
+                border-radius: 4px;
+                background: Theme.background;
+                Rectangle {
+                    x: 0;
+                    width: host.online ? parent.width * host.cpu / 100 : 0;
+                    border-radius: 4px;
+                    background: host.cpu > 90 ? Theme.alert : Theme.accent;
+                    animate width { duration: 200ms; easing: ease-out; }
+                }
+            }
+        }
+        Rectangle { }
+    }
+}
+
+component Drawer inherits Rectangle {
+    in property <Host> host;
+    callback close;
+    background: Theme.surface;
+    drop-shadow-blur: 12px;
+    drop-shadow-color: #0003;
+    VerticalLayout {
+        padding: 16px;
+        spacing: 8px;
+        alignment: start;
+        Text { text: host.name; color: Theme.text; font-size: 20px; font-weight: 600; }
+        Text { text: "Region: \{host.region}"; color: Theme.muted; }
+        Text { text: "Status: \{host.online ? "online" : "offline"}"; color: Theme.muted; }
+        Text { text: "CPU: \{host.online ? host.cpu + "%" : "—"}"; color: Theme.text; }
+        HorizontalLayout {
+            height: 120px;
+            spacing: 2px;
+            for v in host.history: Rectangle {
+                Rectangle {
+                    y: parent.height - self.height;
+                    height: 120px * v / 100;
+                    background: Theme.accent;
+                }
+            }
+        }
+        HorizontalLayout {
+            alignment: start;
+            Button { text: "Close"; clicked => { root.close(); } }
+        }
+    }
+}
+
+component HostsPage inherits Rectangle {
+    in property <[Host]> hosts;
+    in property <[Host]> all-hosts;
+    in property <int> loaded;
+    in property <bool> loading;
+    in property <int> online;
+    in property <int> avg-cpu;
+    in property <int> alerts;
+    in-out property <int> selected;
+    in-out property <bool> drawer-open;
+    callback open-host(int);
+    clip: true;
+
+    VerticalLayout {
+        padding: 16px;
+        spacing: 12px;
+        if loading: HorizontalLayout {
+            spacing: 12px;
+            Spinner { indeterminate: true; width: 24px; height: 24px; }
+            Text { text: "Loading \{loaded} / 10000"; color: Theme.text; vertical-alignment: center; }
+            ProgressIndicator { progress: loaded / 10000; }
+        }
+        HorizontalLayout {
+            height: 88px;
+            spacing: 12px;
+            Card { label: "Hosts"; value: loaded; }
+            Card { label: "Online"; value: online; }
+            Card { label: "Avg CPU"; value: "\{avg-cpu}%"; }
+            Card { label: "Alerts"; value: alerts; }
+        }
+        ListView {
+            for host in hosts: HostRow {
+                host: host;
+                clicked => { root.open-host(host.id); }
+            }
+        }
+    }
+
+    Drawer {
+        width: 360px;
+        height: parent.height;
+        x: drawer-open ? parent.width - self.width : parent.width;
+        animate x { duration: 250ms; easing: ease-out; }
+        host: all-hosts[selected];
+        close => { root.drawer-open = false; }
+    }
+}
+
+export component AppWindow inherits Window {
+    title: "uibench-slint";
+    preferred-width: 1280px;
+    preferred-height: 800px;
+    background: Theme.background;
+
+    in property <[Host]> hosts;
+    in property <[Host]> all-hosts;
+    in property <int> loaded;
+    in property <bool> loading: true;
+    in property <int> online;
+    in property <int> avg-cpu;
+    in property <int> alerts;
+    in-out property <string> filter;
+    in-out property <int> page: 0;
+    in-out property <int> selected;
+    in-out property <bool> drawer-open;
+    in-out property <string> display-name: "Operator";
+    in-out property <float> refresh-rate: 5;
+    in-out property <bool> show-offline: true;
+    in-out property <string> region: "All";
+    callback filter-edited(string);
+
+    init => { Palette.color-scheme = ColorScheme.light; }
+
+    VerticalLayout {
+        Rectangle {
+            height: 56px;
+            background: Theme.surface;
+            Text { x: 16px; text: "Fleet"; color: Theme.text; font-size: 20px; font-weight: 600; }
+            LineEdit {
+                width: 280px;
+                placeholder-text: "Filter hosts";
+                text <=> root.filter;
+                edited(t) => { root.filter-edited(t); }
+            }
+            Switch {
+                x: parent.width - self.width - 16px;
+                text: "Dark";
+                checked <=> Theme.dark;
+                toggled => { Palette.color-scheme = self.checked ? ColorScheme.dark : ColorScheme.light; }
+            }
+        }
+        HorizontalLayout {
+            Rectangle {
+                width: 200px;
+                background: Theme.surface;
+                StandardListView {
+                    model: [{ text: "Hosts" }, { text: "Settings" }, { text: "About" }];
+                    current-item <=> root.page;
+                }
+            }
+            if page == 0: HostsPage {
+                hosts: root.hosts;
+                all-hosts: root.all-hosts;
+                loaded: root.loaded;
+                loading: root.loading;
+                online: root.online;
+                avg-cpu: root.avg-cpu;
+                alerts: root.alerts;
+                selected <=> root.selected;
+                drawer-open <=> root.drawer-open;
+                open-host(id) => {
+                    root.selected = id;
+                    root.drawer-open = true;
+                }
+            }
+            if page == 1: VerticalLayout {
+                padding: 16px;
+                spacing: 12px;
+                alignment: start;
+                Text { text: "Display name"; color: Theme.text; }
+                LineEdit { text <=> root.display-name; width: 280px; }
+                Text { text: "Refresh rate"; color: Theme.text; }
+                HorizontalLayout {
+                    spacing: 12px;
+                    Slider { minimum: 1; maximum: 10; step: 1; value <=> root.refresh-rate; width: 240px; }
+                    Text { text: round(root.refresh-rate); color: Theme.text; vertical-alignment: center; }
+                }
+                CheckBox { text: "Show offline hosts"; checked <=> root.show-offline; }
+                Text { text: "Region"; color: Theme.text; }
+                ComboBox {
+                    width: 200px;
+                    model: ["All", "eu-west", "eu-central", "us-east", "us-west", "ap-south"];
+                    current-value <=> root.region;
+                }
+            }
+            if page == 2: VerticalLayout {
+                padding: 16px;
+                spacing: 12px;
+                alignment: start;
+                Text { text: "About"; color: Theme.text; font-size: 24px; font-weight: 600; }
+                Text {
+                    color: Theme.text;
+                    wrap: word-wrap;
+                    text: "Fleet monitor is a small test app. The same specification is implemented in several Rust UI frameworks to compare code size, effort and runtime cost.";
+                }
+                Text {
+                    color: Theme.text;
+                    wrap: word-wrap;
+                    text: "Hosts load in the background, update live and animate. Nothing here talks to a real network: the data comes from a seeded generator.";
+                }
+            }
+        }
+    }
+}

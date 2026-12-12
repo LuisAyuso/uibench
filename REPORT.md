@@ -145,6 +145,44 @@ Raw numbers: [`results/tables.md`](results/tables.md),
   `watch` pattern instead of `stateful`. Slint, whose DSL covered the most
   with built-in widgets, was cheapest.
 
+## After fixing what the dfui agent hit
+
+The dfui agent's reading was traced call by call
+([`results/agents.md`](results/agents.md)): 85 KB orienting itself in
+contributor docs and the whole API index, 43 KB of widget and runtime
+source to hand-roll a side panel, 19 KB working out how a timer changes
+state, 18 KB on animation, theming and window size. dfui then got an
+app-author guide (`docs/apps.md`, linked first from its README and
+`AGENTS.md`) and the missing pieces: `Store<T>` for state threads and
+timers change, `side_panel` and `Overlay::open`, `Container::pulse`,
+`Progress::ease`, `checkbox`, `App::size` (dfui `fe4b9ea`). Two fresh
+agents then built the same app (`apps/dfui2`, `apps/dfui3`), with the dfui
+prompt block saying only "Start with AGENTS.md".
+
+| | tokens | tool calls | KB read | lines | live CPU ms/s | missed frames |
+|---|---|---|---|---|---|---|
+| dfui, before | 159,535 | 40 | 175 | 607 | 37 | 0 |
+| dfui2, after | 120,625 | 33 | 104 | 429 | 53 | 0 |
+| dfui3, after | 113,203 | 25 | 97 | 439 | 57 | 0 |
+| egui | 104,636 | 36 | 32 | 569 | 51 | 1 |
+| iced | 115,734 | 33 | 74 | 557 | 999 | 152 |
+| Slint | 96,164 | 36 | 25 | 447 | 90 | 0 |
+
+- **Tokens fell 24–29%**, to iced's level. Neither agent read dfui's
+  source to work around a missing piece; both used only built-in widgets
+  but for the status dot and history bars, which the spec asks to be plain
+  boxes.
+- **What's left is `docs/api.md`**: both still read it whole (54 KB, over
+  half their reading). They entered through the README rather than
+  `AGENTS.md`, and for a whole app one read beats twenty searches; splitting
+  the index into an app-facing part is the next step.
+- **The code got 30% shorter.**
+- **Live CPU rose** from 37 to 53–57 ms/s, level with egui. Without the
+  alert pulse the same app drops to ~33; the pulse itself costs about the
+  same as the hand-painted one on dfui's offscreen bench, so the extra is
+  per-frame work on these apps' scene while anything animates. Not yet
+  pinned down; it's in dfui's `TODO.md`.
+
 ## Caveats
 
 - One machine, one NVIDIA GPU, a headless compositor at 60 Hz. Frame rates

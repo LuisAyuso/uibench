@@ -1,0 +1,69 @@
+dfui2 run 1: exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui2/1 / exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui2/1/frames
+dfui2 run 2: exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui2/2 / exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui2/2/frames
+dfui2 run 3: exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui2/3 / exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui2/3/frames
+dfui3 run 1: exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui3/1 / exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui3/1/frames
+dfui3 run 2: exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui3/2 / exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui3/2/frames
+dfui3 run 3: exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui3/3 / exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui3/3/frames
+| | LOC | source KB | crates | binary MB | first frame ms |
+|---|---|---|---|---|---|
+| dfui | 607 | 16.9 | 129 | 12.1 | 191 |
+| dfui2 | 429 | 12.8 | 129 | 12.1 | 201 |
+| dfui3 | 439 | 12.8 | 129 | 12.1 | 201 |
+| egui | 569 | 20.3 | 275 | 20.5 | 186 |
+| iced | 557 | 18.4 | 237 | 15.9 | 209 |
+| slint | 447 | 15.5 | 345 | 23.4 | 126 |
+
+CPU ms per s
+
+| | load | live | filter | drawer | idle |
+|---|---|---|---|---|---|
+| dfui | 114 | 37 | 51 | 43 | 0 |
+| dfui2 | 126 | 53 | 56 | 51 | 0 |
+| dfui3 | 130 | 57 | 56 | 49 | 0 |
+| egui | 126 | 51 | 66 | 73 | 0 |
+| iced | 854 | 999 | 675 | 313 | 0 |
+| slint | 147 | 90 | 87 | 91 | 2 |
+
+peak RSS MB
+
+| | load | live | filter | drawer | idle |
+|---|---|---|---|---|---|
+| dfui | 333 | 333 | 333 | 333 | 333 |
+| dfui2 | 332 | 332 | 332 | 332 | 333 |
+| dfui3 | 333 | 333 | 334 | 334 | 334 |
+| egui | 207 | 207 | 207 | 207 | 207 |
+| iced | 341 | 341 | 341 | 341 | 341 |
+| slint | 164 | 164 | 164 | 164 | 164 |
+
+frames per s
+
+| | load | live | filter | drawer | idle |
+|---|---|---|---|---|---|
+| dfui | 58 | 60 | 58 | 58 | 0 |
+| dfui2 | 58 | 59 | 58 | 58 | 0 |
+| dfui3 | 57 | 59 | 58 | 58 | 0 |
+| egui | 58 | 60 | 58 | 58 | 0 |
+| iced | 46 | 28 | 41 | 58 | 3 |
+| slint | 60 | 59 | 58 | 58 | 2 |
+
+frame interval p99 ms
+
+| | load | live | filter | drawer | idle |
+|---|---|---|---|---|---|
+| dfui | 17.9 | 18.2 | 20.2 | 18.8 | – |
+| dfui2 | 17.9 | 19.4 | 19.8 | 19.7 | – |
+| dfui3 | 17.8 | 19.4 | 19.8 | 19.3 | 17.2 |
+| egui | 19.2 | 18.0 | 17.9 | 20.4 | 16.2 |
+| iced | 33.4 | 38.7 | 43.9 | 21.0 | 17.3 |
+| slint | 19.1 | 18.4 | 20.4 | 18.5 | 17.5 |
+
+intervals > 25 ms
+
+| | load | live | filter | drawer | idle |
+|---|---|---|---|---|---|
+| dfui | 0 | 0 | 0 | 0 | 0 |
+| dfui2 | 0 | 0 | 0 | 0 | 0 |
+| dfui3 | 0 | 0 | 0 | 0 | 0 |
+| egui | 0 | 1 | 0 | 0 | 0 |
+| iced | 21 | 152 | 27 | 1 | 0 |
+| slint | 0 | 0 | 0 | 0 | 0 |

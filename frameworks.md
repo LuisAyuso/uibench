@@ -16,3 +16,8 @@
 ## Slint
 - Crate `slint` 1.19.1 — https://crates.io/crates/slint, docs https://docs.rs/slint and https://docs.slint.dev, source https://github.com/slint-ui/slint
 - `slint = "1.19"` (plus `slint-build` if you use `.slint` files), default features and renderer.
+
+## dfui (rerun after the app guide, dfui fe4b9ea)
+- Crate `dfui` 0.2.2 — https://crates.io/crates/dfui, docs https://docs.rs/dfui, source https://github.com/LuisAyuso/dfui
+- Depend on the local checkout (unreleased commits): `dfui = { path = "/home/luis/code/dfui" }`. Do not modify anything under /home/luis/code/dfui.
+- Start with /home/luis/code/dfui/AGENTS.md. Use only the `dfui` crate (not dfui-map, dfui-plot, dfui-media, dfui-bevy).

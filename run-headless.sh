@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs an app's bench mode in a headless sway at 1280x800 and takes grim shots.
-# Usage: run-headless.sh apps/<dir>   (extra env: WRAP="mangohud" to wrap the binary)
+# Usage: run-headless.sh apps/<dir>
+# Env: OUT=<shots dir>, WRAP=mangohud to wrap the binary, SAMPLE=1 to log CPU/RSS.
 set -euo pipefail
 root=$(cd "$(dirname "$0")" && pwd)
 app=$(cd "$1" && pwd)
@@ -16,6 +17,7 @@ cd "$app"
 UIBENCH=1 ${WRAP:-} "$bin" > "$out/stdout.txt" 2> "$out/stderr.txt" &
 pid=\$!
 echo \$pid > "$tmp/pid"
+${SAMPLE:+python3 $root/sample.py \$pid "$out/samples.csv" &}
 for t in 1.5 5 9.5 11 12.5 17; do
   while [ "\$(awk -v s=\$(date +%s.%N) -v t0=$(date +%s.%N) -v t=\$t 'BEGIN{print (s-t0<t)}')" = 1 ]; do sleep 0.05; done
   grim "$out/t\$t.png" 2>>"$out/grim.txt" || true

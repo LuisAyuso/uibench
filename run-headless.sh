@@ -16,10 +16,11 @@ cat > "$tmp/inner.sh" <<INNER
 cd "$app"
 UIBENCH=1 ${WRAP:-} "$bin" > "$out/stdout.txt" 2> "$out/stderr.txt" &
 pid=\$!
+t0=\$(date +%s.%N)
 echo \$pid > "$tmp/pid"
 ${SAMPLE:+python3 $root/sample.py \$pid "$out/samples.csv" &}
 for t in 1.5 5 9.5 11 12.5 17; do
-  while [ "\$(awk -v s=\$(date +%s.%N) -v t0=$(date +%s.%N) -v t=\$t 'BEGIN{print (s-t0<t)}')" = 1 ]; do sleep 0.05; done
+  while [ "\$(awk -v s=\$(date +%s.%N) -v t0=\$t0 -v t=\$t 'BEGIN{print (s-t0<t)}')" = 1 ]; do sleep 0.05; done
   grim "$out/t\$t.png" 2>>"$out/grim.txt" || true
 done
 wait \$pid; echo \$? > "$tmp/code"

@@ -177,11 +177,12 @@ prompt block saying only "Start with AGENTS.md".
   `AGENTS.md`, and for a whole app one read beats twenty searches; splitting
   the index into an app-facing part is the next step.
 - **The code got 30% shorter.**
-- **Live CPU rose** from 37 to 53–57 ms/s, level with egui. Without the
-  alert pulse the same app drops to ~33; the pulse itself costs about the
-  same as the hand-painted one on dfui's offscreen bench, so the extra is
-  per-frame work on these apps' scene while anything animates. Not yet
-  pinned down; it's in dfui's `TODO.md`.
+- **Live CPU did not really rise.** The first dfui run measured 37 ms/s;
+  alternating runs later put that same app at 49–56 on dfui both before
+  and after the changes, level with the reruns' 53–57. Run-to-run spread
+  on this machine is about ±5 ms/s, more between sessions. A profile of
+  the reruns found 12% of CPU in SipHash on maps keyed by node ids; dfui
+  `0abb6ed` swaps it for a multiply and cuts live CPU by about 15%.
 
 ## Caveats
 

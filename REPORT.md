@@ -182,7 +182,9 @@ prompt block saying only "Start with AGENTS.md".
   and after the changes, level with the reruns' 53–57. Run-to-run spread
   on this machine is about ±5 ms/s, more between sessions. A profile of
   the reruns found 12% of CPU in SipHash on maps keyed by node ids; dfui
-  `0abb6ed` swaps it for a multiply and cuts live CPU by about 15%.
+  `0abb6ed` swaps it for a multiply: on the same app, live-phase CPU
+  went from 52 to 47 ms/s (median of 5 alternating runs), filter and drawer
+  unchanged within noise.
 
 ## Caveats
 

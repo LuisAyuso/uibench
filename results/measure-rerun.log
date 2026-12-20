@@ -1,9 +1,9 @@
-dfui2 run 1: exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui2/1 / exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui2/1/frames
-dfui2 run 2: exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui2/2 / exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui2/2/frames
-dfui2 run 3: exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui2/3 / exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui2/3/frames
-dfui3 run 1: exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui3/1 / exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui3/1/frames
-dfui3 run 2: exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui3/2 / exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui3/2/frames
-dfui3 run 3: exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui3/3 / exit code: 0; shots in /home/luis/code/uibench/results/runs/dfui3/3/frames
+dfui2 run 1: exit code: 0; shots in ./results/runs/dfui2/1 / exit code: 0; shots in ./results/runs/dfui2/1/frames
+dfui2 run 2: exit code: 0; shots in ./results/runs/dfui2/2 / exit code: 0; shots in ./results/runs/dfui2/2/frames
+dfui2 run 3: exit code: 0; shots in ./results/runs/dfui2/3 / exit code: 0; shots in ./results/runs/dfui2/3/frames
+dfui3 run 1: exit code: 0; shots in ./results/runs/dfui3/1 / exit code: 0; shots in ./results/runs/dfui3/1/frames
+dfui3 run 2: exit code: 0; shots in ./results/runs/dfui3/2 / exit code: 0; shots in ./results/runs/dfui3/2/frames
+dfui3 run 3: exit code: 0; shots in ./results/runs/dfui3/3 / exit code: 0; shots in ./results/runs/dfui3/3/frames
 | | LOC | source KB | crates | binary MB | first frame ms |
 |---|---|---|---|---|---|
 | dfui | 607 | 16.9 | 129 | 12.1 | 191 |

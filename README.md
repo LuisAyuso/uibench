@@ -208,4 +208,12 @@ prompt block saying only "Start with AGENTS.md".
 ./measure.sh                  # all apps, RUNS=3, then summarize.py
 ```
 
-Needs `sway` and `grim`.
+Needs `sway` and `grim`. The dfui apps now build on dfui 0.3.2 from
+crates.io; the numbers above were taken at the dfui commits named in the
+tables. To have an agent write a new app, fill `PROMPT.md` with the
+framework's block from `frameworks.md`.
+
+## License
+
+MIT, see `LICENSE`. Each framework keeps its own license, which applies
+when you build its app (Slint's among them).

@@ -2,8 +2,8 @@
 
 ## dfui
 - Crate `dfui` 0.2.2 — https://crates.io/crates/dfui, docs https://docs.rs/dfui, source https://github.com/LuisAyuso/dfui
-- Depend on the local checkout (unreleased commits): `dfui = { path = "/home/luis/code/dfui" }`. Do not modify anything under /home/luis/code/dfui.
-- Start with /home/luis/code/dfui/AGENTS.md, docs/api.md (every public item, one line each) and examples/. Use only the `dfui` crate (not dfui-map, dfui-plot, dfui-media, dfui-bevy).
+- Depend on the local checkout (unreleased commits): `dfui = { path = "../dfui" }` (a dfui checkout beside this repo). Do not modify anything under ../dfui.
+- Start with ../dfui/AGENTS.md, docs/api.md (every public item, one line each) and examples/. Use only the `dfui` crate (not dfui-map, dfui-plot, dfui-media, dfui-bevy).
 
 ## egui
 - Crate `eframe` 0.38.0 (egui's app framework) — https://crates.io/crates/eframe, docs https://docs.rs/eframe and https://docs.rs/egui, source https://github.com/emilk/egui
@@ -19,5 +19,5 @@
 
 ## dfui (rerun after the app guide, dfui fe4b9ea)
 - Crate `dfui` 0.2.2 — https://crates.io/crates/dfui, docs https://docs.rs/dfui, source https://github.com/LuisAyuso/dfui
-- Depend on the local checkout (unreleased commits): `dfui = { path = "/home/luis/code/dfui" }`. Do not modify anything under /home/luis/code/dfui.
-- Start with /home/luis/code/dfui/AGENTS.md. Use only the `dfui` crate (not dfui-map, dfui-plot, dfui-media, dfui-bevy).
+- Depend on the local checkout (unreleased commits): `dfui = { path = "../dfui" }` (a dfui checkout beside this repo). Do not modify anything under ../dfui.
+- Start with ../dfui/AGENTS.md. Use only the `dfui` crate (not dfui-map, dfui-plot, dfui-media, dfui-bevy).

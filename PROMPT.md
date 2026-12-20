@@ -1,6 +1,6 @@
-Implement the app described in `/home/luis/code/uibench/SPEC.md` with the
+Implement the app described in `./SPEC.md` with the
 Rust UI framework **{FW}**, as a cargo project in
-`/home/luis/code/uibench/apps/{DIR}/` (binary name `uibench-{DIR}`).
+`./apps/{DIR}/` (binary name `uibench-{DIR}`).
 
 Framework, exactly this one (do not substitute a similarly named crate):
 {FW_NOTES}
@@ -17,7 +17,7 @@ Rules:
 
 Done means:
 1. `cargo build --release` passes without warnings you introduced.
-2. `/home/luis/code/uibench/run-headless.sh apps/{DIR}` runs the bench mode
+2. `./run-headless.sh apps/{DIR}` runs the bench mode
    in a headless compositor, exits 0, prints all six `UIBENCH` phase lines,
    and leaves screenshots in `apps/{DIR}/shots/`. Look at the screenshots
    and fix what doesn't match the spec.

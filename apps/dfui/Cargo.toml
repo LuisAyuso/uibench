@@ -4,4 +4,4 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-dfui = { path = "/home/luis/code/dfui" }
+dfui = "0.3.2"

@@ -4,4 +4,4 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-dfui = "0.3.2"
+dfui = "0.4.1"

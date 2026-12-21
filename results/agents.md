@@ -11,6 +11,14 @@ for cargo builds and the GPU).
 | slint | 96,164 | 36 | 10m 27s | 0 |
 | egui | 104,636 | 36 | 12m 40s | 0 |
 
+## Rune, added 2026-12-21
+
+Same model and prompt, one attempt, run alone (no contention).
+
+| framework | tokens | tool calls | wall time | KB of tool output read | follow-ups |
+|---|---|---|---|---|---|
+| rune | 253,184 | 42 | 10m 12s | 368 | 0 |
+
 ## dfui rerun after the app guide (dfui fe4b9ea)
 
 Same prompt except the dfui block says only "Start with AGENTS.md"

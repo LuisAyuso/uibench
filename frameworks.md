@@ -17,6 +17,11 @@
 - Crate `slint` 1.19.1 — https://crates.io/crates/slint, docs https://docs.rs/slint and https://docs.slint.dev, source https://github.com/slint-ui/slint
 - `slint = "1.19"` (plus `slint-build` if you use `.slint` files), default features and renderer.
 
+## Rune
+- Crate `rune` from https://github.com/anomalyco/rune (not on crates.io; the `rune` crate there is an unrelated scripting language), docs in the repo: `README.md`, `crates/rune/README.md`, `examples/README.md`
+- `rune = { git = "https://github.com/anomalyco/rune", rev = "8c7681d48bfa9d0abfc0212b18717f0b38fc0fa2" }`, plus its component library `rune-kit` (`crates/rune-kit`) from the same URL and rev if you want its widgets; default features and renderer.
+- Cargo puts the sources under `~/.cargo/git/checkouts/`. Start where its README points agents: `examples/hello`, `examples/README.md` and `crates/rune/README.md`.
+
 ## dfui (rerun after the app guide, dfui fe4b9ea)
 - Crate `dfui` 0.2.2 — https://crates.io/crates/dfui, docs https://docs.rs/dfui, source https://github.com/LuisAyuso/dfui
 - Depend on the local checkout (unreleased commits): `dfui = { path = "../dfui" }` (a dfui checkout beside this repo). Do not modify anything under ../dfui.

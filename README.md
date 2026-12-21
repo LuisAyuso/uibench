@@ -1,4 +1,4 @@
-# dfui vs egui, iced and Slint: one app, four agents
+# dfui vs egui, iced, Rune and Slint: one app, five agents
 
 A small take on [zortax's GUI benchmark](https://blog.zortax.de/posts/benchmarking-gui-frameworks):
 one test app, written once per framework by an independent coding agent,
@@ -6,9 +6,10 @@ then compared on code size, the agent's tokens and runtime cost.
 
 | | architecture | version | renderer used |
 |---|---|---|---|
-| dfui | declarative views, analytic shapes and glyphs in one shader | 0.2.2 + main (`ecb78bd`) | wgpu, Vulkan |
+| dfui | declarative views, analytic shapes and glyphs in one shader | built on 0.2.2 + main (`ecb78bd`), measured on 0.4.2 | wgpu, Vulkan |
 | egui | immediate mode | eframe 0.38.0 | wgpu, Vulkan |
 | iced | Elm architecture | 0.14.0 | wgpu, Vulkan |
+| Rune | declarative views, own renderer, text and layout | git `8c7681d` (pre-release) | own, Vulkan; first frames on the CPU |
 | Slint | declarative DSL, reactive properties | 1.19.1 | femtovg, OpenGL |
 
 ## The app
@@ -18,7 +19,7 @@ with search and a dark-mode toggle, a sidebar, a settings form and an about
 page. Dynamic parts: 10,000 hosts loaded by a worker thread in 20 batches,
 then 200 CPU changes every 100 ms, four live summary cards, CPU bars that
 tween, pulsing alert dots, a detail drawer that slides in with 30 live
-history bars. Data comes from a seeded generator, so all four show the same
+history bars. Data comes from a seeded generator, so all five show the same
 hosts. In bench mode each app drives itself through five phases:
 
 | phase | time | what runs |
@@ -29,24 +30,28 @@ hosts. In bench mode each app drives itself through five phases:
 | drawer | 10–14 s | drawer opens, closes, opens |
 | idle | 14–20 s | worker paused, About page: nothing should draw |
 
-All four implementations met the spec; screenshots of the live phase and
+All five implementations met the spec, but for the small deviations in their
+`NOTES.md`; screenshots of the live phase and
 the open drawer are in [`results/shots/`](results/shots/).
 
 ## Building it: agents and code
 
 Each app was written by one agent: same model, same prompt
 ([`PROMPT.md`](PROMPT.md) with the framework's block from
-[`frameworks.md`](frameworks.md)), one attempt, no follow-up. The four ran in
-parallel, so wall times include contention for the machine.
+[`frameworks.md`](frameworks.md)), one attempt, no follow-up. The first four
+ran in parallel, so their wall times include contention for the machine. Rune
+was added on 2026-12-21 and its agent ran alone.
 
 | | tokens | tool calls | wall time | lines | source KB | crates | stripped binary |
 |---|---|---|---|---|---|---|---|
-| dfui | 159,535 | 40 | 7m 49s | 607 | 16.9 | 129 | 12.1 MB |
-| egui | 104,636 | 36 | 12m 40s | 569 | 20.3 | 275 | 20.5 MB |
-| iced | 115,734 | 33 | 7m 44s | 557 | 18.4 | 237 | 15.9 MB |
-| Slint | 96,164 | 36 | 10m 27s | 447 + `.slint` | 15.5 | 345 | 23.4 MB |
+| dfui | 159,535 | 40 | 7m 49s | 607 | 16.9 | 129 | 11.6 MB |
+| egui | 104,636 | 36 | 12m 40s | 569 | 20.3 | 275 | 20.0 MB |
+| iced | 115,734 | 33 | 7m 44s | 557 | 18.4 | 237 | 15.5 MB |
+| Rune | 253,184 | 42 | 10m 12s | 504 | 17.6 | 61 | 48.6 MB |
+| Slint | 96,164 | 36 | 10m 27s | 447 + `.slint` | 15.5 | 345 | 23.0 MB |
 
-Lines are non-blank, non-comment lines of `.rs` and `.slint`.
+Lines are non-blank, non-comment lines of `.rs` and `.slint`. Of Rune's 61
+crates, 57 are its own workspace and 3 are third-party.
 
 What each agent had to build itself (from each `apps/*/NOTES.md`):
 
@@ -64,6 +69,11 @@ What each agent had to build itself (from each `apps/*/NOTES.md`):
 - **iced**: spinner (on `canvas`), status dot, history bars, the drawer from
   `stack`/`float`/`opaque`. No virtualized list: 10,000 rows live in a
   `scrollable`.
+- **Rune**: host row, status dot, summary cards, CPU bar, history chart and the
+  sliding drawer (a pinned column with an edge transition). The list is Rune's
+  own `virtual_rows`, the form widgets come from `rune-kit`. Changes that
+  don't come from input only animate after `tx.animated()`, and virtual rows
+  need a further opt-in. The selected nav item is a 20% accent tint.
 - **Slint**: summary card, host row, drawer and history chart from
   `Rectangle`/`Text`; the pulse is a binding on `animation-tick()`. The list
   is Slint's own virtualized `ListView`.
@@ -71,8 +81,9 @@ What each agent had to build itself (from each `apps/*/NOTES.md`):
 ## Runtime
 
 Every run is in its own headless sway at 1280×800, 60 Hz, on a Ryzen 5 3600
-with an RTX 4060 Ti, release builds, 3 runs each, medians shown. Two passes
-per run, so the frame logging doesn't land in the CPU numbers:
+with an RTX 4060 Ti, release builds, 3 runs each, medians shown. All five were
+measured in one session on 2026-12-21, under the `performance` CPU governor.
+Two passes per run, so the frame logging doesn't land in the CPU numbers:
 
 - **CPU and memory**: `/proc/<pid>/stat` and `VmRSS` sampled every 50 ms.
 - **Frames**: `WAYLAND_DEBUG=client` logs every `wl_surface.attach`, one per
@@ -82,40 +93,44 @@ CPU time per second of wall time (ms/s; 1000 = one core busy):
 
 | | load | live | filter | drawer | idle |
 |---|---|---|---|---|---|
-| dfui | 114 | **37** | **51** | **43** | 0 |
-| egui | 126 | 51 | 66 | 73 | 0 |
-| iced | 854 | 999 | 675 | 313 | 0 |
-| Slint | 147 | 90 | 87 | 91 | 2 |
+| dfui | **77** | **27** | **26** | **28** | 0 |
+| egui | 114 | 38 | 46 | 48 | 2 |
+| iced | 821 | 997 | 618 | 210 | 2 |
+| Rune | 146 | 48 | 51 | 48 | 5 |
+| Slint | 110 | 59 | 61 | 61 | 0 |
 
-Run-to-run spread in the live phase: dfui 32–45, egui 42–54, Slint 60–93,
-iced 995–1000.
+Run-to-run spread in the live phase: dfui 27–31, egui 37–40, Rune 46–49,
+Slint 59–60, iced 995–999.
 
 Frames presented per second (the output runs at 60 Hz):
 
 | | load | live | filter | drawer | idle |
 |---|---|---|---|---|---|
-| dfui | 58 | 60 | 58 | 58 | 0 |
+| dfui | 60 | 59 | 58 | 58 | 0 |
 | egui | 58 | 60 | 58 | 58 | 0 |
-| iced | 46 | **28** | 41 | 58 | 3 |
+| iced | 46 | **27** | 41 | 58 | 3 |
+| Rune | 60 | 60 | 58 | 58 | 7 |
 | Slint | 60 | 59 | 58 | 58 | 2 |
 
 Frame intervals over 25 ms (a missed refresh), per phase:
 
 | | load | live | filter | drawer | idle |
 |---|---|---|---|---|---|
-| dfui | 0 | 0 | 0 | 0 | 0 |
-| egui | 0 | 1 | 0 | 0 | 0 |
-| iced | 21 | 152 | 27 | 1 | 0 |
+| dfui | 0 | 1 | 0 | 0 | 0 |
+| egui | 0 | 0 | 0 | 0 | 0 |
+| iced | 21 | 150 | 27 | 0 | 0 |
+| Rune | 1 | 0 | 0 | 0 | 0 |
 | Slint | 0 | 0 | 0 | 0 | 0 |
 
 Startup and memory:
 
 | | first frame after spawn | peak RSS |
 |---|---|---|
-| dfui | 191 ms | 333 MB |
-| egui | 186 ms | 207 MB |
-| iced | 209 ms | 341 MB |
-| Slint | 126 ms | 164 MB |
+| dfui | 126 ms | 211 MB |
+| egui | 182 ms | 342 MB |
+| iced | 210 ms | 462 MB |
+| Rune | 25 ms (CPU-drawn; first GPU buffer at 213 ms) | 216 MB |
+| Slint | 123 ms | 281 MB |
 
 Raw numbers: [`results/tables.md`](results/tables.md),
 [`results/summary.json`](results/summary.json).
@@ -124,26 +139,32 @@ Raw numbers: [`results/tables.md`](results/tables.md),
 
 - **Dynamic content is where they differ, and dfui is cheapest there.** Live
   updates at 10 Hz with 20 rows tweening and alert dots pulsing cost dfui
-  about 37 ms of CPU per second, egui 51, Slint 90. That holds although the
-  dfui app rebuilds its whole view and re-filters 10,000 hosts on each
-  update.
+  about 27 ms of CPU per second, egui 38, Rune 48, Slint 59. That holds
+  although the dfui app rebuilds its whole view and re-filters 10,000 hosts
+  on each update.
 - **Everyone but iced holds 60 fps** through every phase. iced's agent had
   no virtualized list to use, so 10,000 row widgets are rebuilt each frame:
-  one core saturated and 28 fps while the data changes. It recovers as the
+  one core saturated and 27 fps while the data changes. It recovers as the
   filter shrinks the list, which points at the list size, not the renderer.
-- **Idle is idle.** All four stop drawing on the About page with the worker
-  paused (iced and Slint present a frame or two as the page changes).
-- **Memory follows the GPU backend.** A bare dfui app showing only a spinner
-  already peaks at 329 MB, as much as the full dfui app. iced, also on wgpu
-  and Vulkan, sits at 341 MB. Slint on OpenGL needs 164 MB. Most of it is
-  the NVIDIA Vulkan driver, not app data.
-- **dfui is the smallest build**: 129 crates against 237–345, and the
-  smallest binary.
-- **dfui cost the agent the most tokens** (160k against 96–116k). Its notes
-  show where they went: a drawer, a pulsing dot, a checkbox and a settable
-  window size are missing or don't fit, and timer-driven state needed the
-  `watch` pattern instead of `stateful`. Slint, whose DSL covered the most
-  with built-in widgets, was cheapest.
+- **Idle is idle.** All five stop drawing on the About page with the worker
+  paused. Rune's 7 fps are the first 0.7 s, where it animates the page
+  change; after that it draws nothing and uses no CPU.
+- **Rune shows something first.** It paints its first frames on the CPU while
+  the GPU starts, so content is up after 25 ms. Its GPU takes over at about
+  213 ms, just after iced's first frame, the latest of the others.
+- **Memory only compares within a session.** egui, iced and Slint peaked at
+  207, 341 and 164 MB on 2026-12-12 and 117–135 MB higher here, with the same
+  app code; the cause wasn't traced. In this session dfui and Rune are lowest.
+- **Rune has the fewest dependencies and the largest binary**: 3 third-party
+  crates, but 48.6 MB stripped, about 38 MB of it code. dfui has the smallest
+  binary.
+- **Rune cost the agent the most tokens** (253k, then dfui's first run at
+  160k, the rest 96–116k). It read 368 KB of tool output, against 175 KB for
+  dfui and 25–74 KB for the others. The dfui agent's notes show where its
+  tokens went: a drawer, a pulsing dot, a checkbox and a settable window size
+  were missing or didn't fit, and timer-driven state needed the `watch`
+  pattern instead of `stateful`. Slint, whose DSL covered the most with
+  built-in widgets, was cheapest.
 
 ## After fixing what the dfui agent hit
 
@@ -158,6 +179,10 @@ timers change, `side_panel` and `Overlay::open`, `Container::pulse`,
 `Progress::ease`, `checkbox`, `App::size` (dfui `fe4b9ea`). Two fresh
 agents then built the same app (`apps/dfui2`, `apps/dfui3`), with the dfui
 prompt block saying only "Start with AGENTS.md".
+
+The runtime numbers in this section are from 2026-12-12, before Rune was
+added, and don't compare with the tables above. In the later session all
+three dfui apps, by then on 0.4.2, use 26–27 ms/s in the live phase.
 
 | | tokens | tool calls | KB read | lines | live CPU ms/s | missed frames |
 |---|---|---|---|---|---|---|
@@ -192,12 +217,14 @@ prompt block saying only "Start with AGENTS.md".
   are capped by vsync, so CPU per second is the sharper number.
 - One agent run per framework: token counts carry the variance of a single
   attempt. The dfui agent had dfui's own agent docs (`AGENTS.md`, a
-  one-line-per-item API index); the others read docs.rs and crate sources.
+  one-line-per-item API index), and Rune's README points agents at its
+  examples and docs; the others read docs.rs and crate sources.
+- Rune is pre-release and moves fast: this is one pinned commit of `dev`.
 - Agent-written code in each framework's documented style, not tuned by
   their maintainers.
 - Bench mode changes state from timers instead of real input, so input
   latency isn't measured.
-- The dfui run uses dfui `main`, including a fix found during this work: an
+- The dfui agent worked on dfui `main`, including a fix found during this work: an
   output reporting a 0 Hz refresh rate (as headless sway does) made any
   animation panic.
 
@@ -208,9 +235,8 @@ prompt block saying only "Start with AGENTS.md".
 ./measure.sh                  # all apps, RUNS=3, then summarize.py
 ```
 
-Needs `sway` and `grim`. The dfui apps now build on dfui 0.3.2 from
-crates.io; the numbers above were taken at the dfui commits named in the
-tables. To have an agent write a new app, fill `PROMPT.md` with the
+Needs `sway` and `grim`. The dfui apps build on dfui 0.4.2 from
+crates.io. To have an agent write a new app, fill `PROMPT.md` with the
 framework's block from `frameworks.md`.
 
 ## License

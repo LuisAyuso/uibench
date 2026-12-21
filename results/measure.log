@@ -1,63 +1,90 @@
 dfui run 1: exit code: 0; shots in ./results/runs/dfui/1 / exit code: 0; shots in ./results/runs/dfui/1/frames
 dfui run 2: exit code: 0; shots in ./results/runs/dfui/2 / exit code: 0; shots in ./results/runs/dfui/2/frames
 dfui run 3: exit code: 0; shots in ./results/runs/dfui/3 / exit code: 0; shots in ./results/runs/dfui/3/frames
+dfui2 run 1: exit code: 0; shots in ./results/runs/dfui2/1 / exit code: 0; shots in ./results/runs/dfui2/1/frames
+dfui2 run 2: exit code: 0; shots in ./results/runs/dfui2/2 / exit code: 0; shots in ./results/runs/dfui2/2/frames
+dfui2 run 3: exit code: 0; shots in ./results/runs/dfui2/3 / exit code: 0; shots in ./results/runs/dfui2/3/frames
+dfui3 run 1: exit code: 0; shots in ./results/runs/dfui3/1 / exit code: 0; shots in ./results/runs/dfui3/1/frames
+dfui3 run 2: exit code: 0; shots in ./results/runs/dfui3/2 / exit code: 0; shots in ./results/runs/dfui3/2/frames
+dfui3 run 3: exit code: 0; shots in ./results/runs/dfui3/3 / exit code: 0; shots in ./results/runs/dfui3/3/frames
 egui run 1: exit code: 0; shots in ./results/runs/egui/1 / exit code: 0; shots in ./results/runs/egui/1/frames
 egui run 2: exit code: 0; shots in ./results/runs/egui/2 / exit code: 0; shots in ./results/runs/egui/2/frames
 egui run 3: exit code: 0; shots in ./results/runs/egui/3 / exit code: 0; shots in ./results/runs/egui/3/frames
 iced run 1: exit code: 0; shots in ./results/runs/iced/1 / exit code: 0; shots in ./results/runs/iced/1/frames
 iced run 2: exit code: 0; shots in ./results/runs/iced/2 / exit code: 0; shots in ./results/runs/iced/2/frames
 iced run 3: exit code: 0; shots in ./results/runs/iced/3 / exit code: 0; shots in ./results/runs/iced/3/frames
+rune run 1: exit code: 0; shots in ./results/runs/rune/1 / exit code: 0; shots in ./results/runs/rune/1/frames
+rune run 2: exit code: 0; shots in ./results/runs/rune/2 / exit code: 0; shots in ./results/runs/rune/2/frames
+rune run 3: exit code: 0; shots in ./results/runs/rune/3 / exit code: 0; shots in ./results/runs/rune/3/frames
 slint run 1: exit code: 0; shots in ./results/runs/slint/1 / exit code: 0; shots in ./results/runs/slint/1/frames
 slint run 2: exit code: 0; shots in ./results/runs/slint/2 / exit code: 0; shots in ./results/runs/slint/2/frames
 slint run 3: exit code: 0; shots in ./results/runs/slint/3 / exit code: 0; shots in ./results/runs/slint/3/frames
 | | LOC | source KB | crates | binary MB | first frame ms |
 |---|---|---|---|---|---|
-| dfui | 607 | 16.9 | 129 | 12.1 | -3599809 |
-| egui | 569 | 20.3 | 275 | 20.5 | -3599814 |
-| iced | 557 | 18.4 | 237 | 15.9 | -3599791 |
-| slint | 447 | 15.5 | 345 | 23.4 | – |
+| dfui | 607 | 16.9 | 129 | 11.6 | 126 |
+| dfui2 | 429 | 12.8 | 129 | 11.6 | 128 |
+| dfui3 | 439 | 12.8 | 129 | 11.6 | 127 |
+| egui | 569 | 20.3 | 275 | 20.0 | 182 |
+| iced | 557 | 18.4 | 237 | 15.5 | 210 |
+| rune | 504 | 17.6 | 61 | 48.6 | 25 |
+| slint | 447 | 15.5 | 345 | 23.0 | 123 |
 
 CPU ms per s
 
 | | load | live | filter | drawer | idle |
 |---|---|---|---|---|---|
-| dfui | 114 | 37 | 51 | 43 | 0 |
-| egui | 126 | 51 | 66 | 73 | 0 |
-| iced | 854 | 999 | 675 | 313 | 0 |
-| slint | 147 | 90 | 87 | 91 | 2 |
+| dfui | 77 | 27 | 26 | 28 | 0 |
+| dfui2 | 73 | 26 | 26 | 30 | 0 |
+| dfui3 | 77 | 27 | 26 | 25 | 2 |
+| egui | 114 | 38 | 46 | 48 | 2 |
+| iced | 821 | 997 | 618 | 210 | 2 |
+| rune | 146 | 48 | 51 | 48 | 5 |
+| slint | 110 | 59 | 61 | 61 | 0 |
 
 peak RSS MB
 
 | | load | live | filter | drawer | idle |
 |---|---|---|---|---|---|
-| dfui | 333 | 333 | 333 | 333 | 333 |
-| egui | 207 | 207 | 207 | 207 | 207 |
-| iced | 341 | 341 | 341 | 341 | 341 |
-| slint | 164 | 164 | 164 | 164 | 164 |
+| dfui | 210 | 210 | 210 | 210 | 211 |
+| dfui2 | 209 | 209 | 209 | 209 | 209 |
+| dfui3 | 210 | 210 | 211 | 211 | 211 |
+| egui | 342 | 342 | 342 | 342 | 342 |
+| iced | 462 | 462 | 462 | 462 | 462 |
+| rune | 215 | 214 | 214 | 215 | 216 |
+| slint | 280 | 280 | 281 | 281 | 281 |
 
 frames per s
 
 | | load | live | filter | drawer | idle |
 |---|---|---|---|---|---|
-| dfui | 0 | 0 | 0 | 0 | 0 |
-| egui | 0 | 0 | 0 | 0 | 0 |
-| iced | 0 | 0 | 0 | 0 | 0 |
-| slint | 0 | 0 | 0 | 0 | 0 |
+| dfui | 60 | 59 | 58 | 58 | 0 |
+| dfui2 | 60 | 60 | 58 | 58 | 0 |
+| dfui3 | 60 | 59 | 58 | 58 | 0 |
+| egui | 58 | 60 | 58 | 58 | 0 |
+| iced | 46 | 27 | 41 | 58 | 3 |
+| rune | 60 | 60 | 58 | 58 | 7 |
+| slint | 60 | 59 | 58 | 58 | 2 |
 
 frame interval p99 ms
 
 | | load | live | filter | drawer | idle |
 |---|---|---|---|---|---|
-| dfui | – | – | – | – | – |
-| egui | – | – | – | – | – |
-| iced | – | – | – | – | – |
-| slint | – | – | – | – | – |
+| dfui | 17.1 | 21.5 | 18.6 | 20.1 | – |
+| dfui2 | 17.0 | 20.0 | 19.9 | 20.6 | – |
+| dfui3 | 17.0 | 18.6 | 18.2 | 20.6 | 16.9 |
+| egui | 18.0 | 18.2 | 18.2 | 19.8 | 16.6 |
+| iced | 34.7 | 40.1 | 44.1 | 20.2 | 17.4 |
+| rune | 19.4 | 18.5 | 20.1 | 20.1 | 17.4 |
+| slint | 19.4 | 19.8 | 21.0 | 21.2 | 19.0 |
 
 intervals > 25 ms
 
 | | load | live | filter | drawer | idle |
 |---|---|---|---|---|---|
-| dfui | 0 | 0 | 0 | 0 | 0 |
+| dfui | 0 | 1 | 0 | 0 | 0 |
+| dfui2 | 0 | 0 | 0 | 0 | 0 |
+| dfui3 | 0 | 0 | 0 | 0 | 0 |
 | egui | 0 | 0 | 0 | 0 | 0 |
-| iced | 0 | 0 | 0 | 0 | 0 |
+| iced | 21 | 150 | 27 | 0 | 0 |
+| rune | 1 | 0 | 0 | 0 | 0 |
 | slint | 0 | 0 | 0 | 0 | 0 |

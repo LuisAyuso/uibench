@@ -1,0 +1,8 @@
+[package]
+name = "uibench-rune"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "8c7681d48bfa9d0abfc0212b18717f0b38fc0fa2" }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "8c7681d48bfa9d0abfc0212b18717f0b38fc0fa2" }
